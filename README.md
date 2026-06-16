@@ -1,6 +1,6 @@
 # Memory Game
 
-Web Game URL: [TBD](TBD)
+Web Game URL: [https://memory-game-6a369.web.app/](https://memory-game-6a369.web.app/)
 
 # About
 

@@ -214,6 +214,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -517,7 +518,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -525,6 +525,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &785025950
 GameObject:
   m_ObjectHideFlags: 0
@@ -544,6 +545,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &785025951
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -562,6 +564,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -583,9 +587,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1344847123
   m_SortingLayer: 1
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -7326750885470654053, guid: eaa99f5ac9552b146bde07b267594bd7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -595,7 +601,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &785025952
 Transform:
@@ -707,6 +712,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -848,6 +854,11 @@ MonoBehaviour:
   buttonPrefab: {fileID: 3679019129010246440, guid: 2feec288b4e93ef4ebc2bb2bdf2e3fc0, type: 3}
   scoreText: {fileID: 105695444}
   highscoreText: {fileID: 809078148}
+  note1: {fileID: 8300000, guid: 2e91f5f6e4435a04abbcbcfcfd1c56c8, type: 3}
+  note2: {fileID: 8300000, guid: 7eef34e5dd33cde4783eb5c0282d0854, type: 3}
+  note3: {fileID: 8300000, guid: 8a3cd0a9ca2d9be4f9640aa0def74992, type: 3}
+  note4: {fileID: 8300000, guid: 2ec796bcb3d7da94fa9b6d8890dc323a, type: 3}
+  note5: {fileID: 8300000, guid: 12a29be73cbdfa547aeb3ac5ee4a6b3b, type: 3}
 --- !u!4 &1081895021
 Transform:
   m_ObjectHideFlags: 0
@@ -958,6 +969,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0

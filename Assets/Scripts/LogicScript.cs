@@ -11,6 +11,14 @@ public class LogicScript : MonoBehaviour
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI highscoreText;
+
+    [Header("Button SFX")]
+    [SerializeField] private AudioClip note1;
+    [SerializeField] private AudioClip note2;
+    [SerializeField] private AudioClip note3;
+    [SerializeField] private AudioClip note4;
+    [SerializeField] private AudioClip note5;
+
     private int score = 0;
     private int highscore = 0;
     private AudioClip errorSound;
@@ -28,11 +36,11 @@ public class LogicScript : MonoBehaviour
 
     void Start()
     {
-        redBtn = SpawnButton(new Vector3(0f, 0.25f, 0), Quaternion.Euler(0, 0, 0), Color.red, Resources.Load<AudioClip>("Audio/note2"), 0);
-        blueBtn = SpawnButton(new Vector3(0.25f, 0f, 0), Quaternion.Euler(0, 0, 270), Color.blue, Resources.Load<AudioClip>("Audio/note3"), 1);
-        yellowBtn = SpawnButton(new Vector3(0f, -0.25f, 0), Quaternion.Euler(0, 0, 180), Color.yellow, Resources.Load<AudioClip>("Audio/note4"), 2);
-        greenBtn = SpawnButton(new Vector3(-0.25f, 0f, 0), Quaternion.Euler(0, 0, 90), Color.green, Resources.Load<AudioClip>("Audio/note1"), 3);
-        errorSound = Resources.Load<AudioClip>("Audio/note5");
+        redBtn = SpawnButton(new Vector3(0f, 0.25f, 0), Quaternion.Euler(0, 0, 0), Color.red, note2, 0);
+        blueBtn = SpawnButton(new Vector3(0.25f, 0f, 0), Quaternion.Euler(0, 0, 270), Color.blue, note3, 1);
+        yellowBtn = SpawnButton(new Vector3(0f, -0.25f, 0), Quaternion.Euler(0, 0, 180), Color.yellow, note4, 2);
+        greenBtn = SpawnButton(new Vector3(-0.25f, 0f, 0), Quaternion.Euler(0, 0, 90), Color.green, note1, 3);
+        errorSound = note5;
         scoreText.text = score.ToString();
         highscoreText.text = highscore.ToString();
         StartCoroutine(StartPatternRoutine());
@@ -188,6 +196,6 @@ public class LogicScript : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
-        Debug.Log("Quit called — won't work in the editor!");
+        Debug.Log("Quit called ï¿½ won't work in the editor!");
     }
 }
