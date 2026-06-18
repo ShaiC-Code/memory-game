@@ -1,41 +1,72 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Audio;
-using UnityEngine.InputSystem.XR;
 using UnityEngine.Rendering.Universal;
 
+[RequireComponent(typeof(SpriteRenderer), typeof(AudioSource), typeof(Light2D))]
 public class ButtonScript : MonoBehaviour
 {
-    private GameObject controller;
-    private Color buttonColor;
-    private AudioClip soundClip;
+    private LogicScript logic;
+    private SpriteRenderer spriteRenderer;
+    private AudioSource audioSource;
+    private Light2D light2D;
+
     private int buttonIdx;
 
+    [Header("Input")]
+    [SerializeField] private KeyCode keyBind;
+
     [Header("Visual Components")]
-    [SerializeField] private SpriteRenderer buttonSpriteRenderer;
-    [SerializeField] private Light2D buttonLight;
     [SerializeField] private GameObject buttonFocusHighlight;
+    [SerializeField] private Color buttonColor;
+    [SerializeField] private int previewOrderIdx;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource buttonSound;
+    [SerializeField] private AudioClip soundClip;
+
 
     [Header("Settings")]
     [SerializeField] private float flashDuration = 0.1f;
 
-    void Start()
+    void Awake()
     {
-        controller = GameObject.FindGameObjectWithTag("GameController");
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
+        light2D = GetComponent<Light2D>();
     }
 
-    public void SetButton(Color btnColor, AudioClip btnSound, int idx)
+    void Start()
+    {
+        logic = GameObject.FindGameObjectWithTag("GameController").GetComponent<LogicScript>();
+        spriteRenderer.color = buttonColor;
+        audioSource.clip = soundClip;
+        light2D.color = buttonColor;
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(keyBind))
+        {
+            Press();
+        }
+    }
+
+    public void SetButton(Color btnColor, AudioClip btnSound)
     {
         buttonColor = btnColor;
         soundClip = btnSound;
-        buttonSpriteRenderer.color = buttonColor;
-        buttonLight.color = buttonColor;
-        buttonSound.clip = soundClip;
+        spriteRenderer.color = buttonColor;
+        audioSource.clip = soundClip;
+        light2D.color = buttonColor;
+    }
+
+    public void SetButtonIdx(int idx)
+    {
         buttonIdx = idx;
+    }
+
+    public int GetPreviewOrderIdx()
+    {
+        return previewOrderIdx;
     }
 
     public Color GetButtonColor()
@@ -48,9 +79,13 @@ public class ButtonScript : MonoBehaviour
         return soundClip;
     }
 
-    public int GetButtonIdx()
+    public void Press()
     {
-        return buttonIdx;
+        if (logic.GetPlayerTurn())
+        {
+            StartCoroutine(FlashRoutine(flashDuration));
+            logic.CheckNote(buttonIdx);
+        }
     }
 
     void OnMouseEnter()
@@ -65,25 +100,18 @@ public class ButtonScript : MonoBehaviour
 
     void OnMouseDown()
     {
-        if (controller.GetComponent<LogicScript>().GetPlayerTurn())
-        {
-            if (Input.GetMouseButtonDown(0))
-            {
-                StartCoroutine(FlashRoutine(flashDuration));
-                controller.GetComponent<LogicScript>().CheckNote(buttonIdx);
-            }
-        }
+        Press();
     }
 
     public IEnumerator FlashRoutine(float flashDuration, bool playSound=true)
     {
-        buttonLight.enabled = true;
+        light2D.enabled = true;
         if (playSound)
         {
-            buttonSound.Play();
+            audioSource.Play();
 
         }
         yield return new WaitForSeconds(flashDuration);
-        buttonLight.enabled = false;
+        light2D.enabled = false;
     }
 }
